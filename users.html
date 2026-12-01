@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion des Utilisateurs - Plateforme de Collecte des Enquêtes</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Custom Style -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div id="navbar-placeholder"></div>
+
+  <!-- En-tête de page -->
+  <section class="page-header py-4 bg-white border-bottom">
+    <div class="container-fluid px-lg-4">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div>
+          <h1 class="h3 fw-bold text-primary mb-1">
+            <i class="bi bi-people-fill text-primary me-2"></i>Gestion des Utilisateurs & Accès
+          </h1>
+          <p class="text-muted mb-0">Consultez, recherchez, ajoutez, modifiez ou configurez les droits d'accès des répondants et administrateurs.</p>
+        </div>
+        <div>
+          <a href="add-user.html" class="btn btn-primary-action">
+            <i class="bi bi-person-plus-fill me-1"></i> Ajouter un Utilisateur
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenu Principal -->
+  <main class="container-fluid px-lg-4 my-4 flex-grow-1">
+
+    <!-- Carte des Filtres et Recherche -->
+    <div class="card card-custom shadow-sm border-0 mb-4 p-3 bg-white">
+      <div class="row g-3 align-items-center">
+        <!-- Champ Recherche texte -->
+        <div class="col-md-5">
+          <label for="searchUserInput" class="form-label small fw-semibold text-muted mb-1">Recherche textuelle</label>
+          <div class="input-group">
+            <span class="input-group-text bg-light text-muted"><i class="bi bi-search"></i></span>
+            <input type="text" id="searchUserInput" class="form-control" placeholder="Rechercher par nom, prénom, identifiant ou e-mail...">
+          </div>
+        </div>
+
+        <!-- Filtre Rôle -->
+        <div class="col-md-3">
+          <label for="filterRoleSelect" class="form-label small fw-semibold text-muted mb-1">Filtrer par Rôle</label>
+          <select id="filterRoleSelect" class="form-select">
+            <option value="">Tous les rôles</option>
+            <option value="admin">Administrateur</option>
+            <option value="repondant">Répondant</option>
+          </select>
+        </div>
+
+        <!-- Filtre Entreprise -->
+        <div class="col-md-4">
+          <label for="filterCompanySelect" class="form-label small fw-semibold text-muted mb-1">Filtrer par Entreprise</label>
+          <select id="filterCompanySelect" class="form-select">
+            <option value="">Toutes les entreprises</option>
+            <!-- Alimenté en JS -->
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tableau des Utilisateurs -->
+    <div class="card card-custom shadow-sm border-0">
+      <div class="card-header card-header-custom d-flex justify-content-between align-items-center">
+        <span class="text-primary fw-bold">
+          <i class="bi bi-table me-2"></i>Liste des comptes enregistrés
+        </span>
+        <span class="badge bg-primary px-3 py-2" id="usersCountBadge">0 utilisateur</span>
+      </div>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-custom table-hover align-middle mb-0">
+            <thead>
+              <tr>
+                <th>Identifiant</th>
+                <th>Nom & Prénom</th>
+                <th>Adresse E-mail</th>
+                <th>Entreprise</th>
+                <th>Rôle</th>
+                <th>Statut</th>
+                <th class="text-end">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody">
+              <!-- Rendu dynamique via users.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Pied de page -->
+  <footer class="app-footer">
+    <div class="container text-center text-muted small">
+      Plateforme de collecte des enquêtes d'entreprise &bull; Module Utilisateurs &bull; Cahier des charges 2026
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/users.js"></script>
+  <script>
+    // Contrôle d'accès admin
+    const user = Auth.requireAuth('admin');
+    if (user) {
+      Auth.renderNavbar('users');
+      UsersManager.initUsersList();
+    }
+  </script>
+</body>
+</html>

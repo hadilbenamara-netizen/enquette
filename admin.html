@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Administrateur - Plateforme de Collecte des Enquêtes</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Custom Style -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Emplacement de la Navbar commune -->
+  <div id="navbar-placeholder"></div>
+
+  <!-- En-tête de page -->
+  <section class="page-header py-4 bg-white border-bottom">
+    <div class="container-fluid px-lg-4">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div>
+          <h1 class="h3 fw-bold text-primary mb-1">
+            <i class="bi bi-speedometer2 text-primary me-2"></i>Tableau de Bord Administrateur
+          </h1>
+          <p class="text-muted mb-0">Vue synthétique de l'activité, gestion des accès et suivi des collectes d'enquêtes.</p>
+        </div>
+        <div class="d-flex gap-2">
+          <a href="add-user.html" class="btn btn-primary-action">
+            <i class="bi bi-person-plus-fill me-1"></i> Nouvel Utilisateur
+          </a>
+          <a href="surveys.html" class="btn btn-outline-action">
+            <i class="bi bi-card-checklist me-1"></i> Voir toutes les Enquêtes
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenu Principal -->
+  <main class="container-fluid px-lg-4 my-4 flex-grow-1">
+
+    <!-- Ligne des Cartes KPI (Statistiques) -->
+    <div class="row g-3 mb-4">
+      <div class="col-sm-6 col-xl-3">
+        <div class="stat-card shadow-sm d-flex align-items-center justify-content-between">
+          <div>
+            <div class="text-muted small fw-semibold text-uppercase">Entreprises Partenaires</div>
+            <div class="fs-2 fw-bold text-primary mt-1" id="statCompaniesCount">0</div>
+            <div class="small text-success"><i class="bi bi-building me-1"></i>Référencées</div>
+          </div>
+          <div class="stat-icon blue">
+            <i class="bi bi-buildings"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-xl-3">
+        <div class="stat-card shadow-sm d-flex align-items-center justify-content-between">
+          <div>
+            <div class="text-muted small fw-semibold text-uppercase">Total Utilisateurs</div>
+            <div class="fs-2 fw-bold text-primary mt-1" id="statUsersCount">0</div>
+            <div class="small text-muted" id="statUsersActive">0 actifs</div>
+          </div>
+          <div class="stat-icon purple">
+            <i class="bi bi-people-fill"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-xl-3">
+        <div class="stat-card shadow-sm d-flex align-items-center justify-content-between">
+          <div>
+            <div class="text-muted small fw-semibold text-uppercase">Enquêtes Actives</div>
+            <div class="fs-2 fw-bold text-success mt-1" id="statSurveysActive">0</div>
+            <div class="small text-muted" id="statSurveysTotal">sur 0 au catalogue</div>
+          </div>
+          <div class="stat-icon green">
+            <i class="bi bi-clipboard2-check"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-xl-3">
+        <div class="stat-card shadow-sm d-flex align-items-center justify-content-between">
+          <div>
+            <div class="text-muted small fw-semibold text-uppercase">Taux de Réponse</div>
+            <div class="fs-2 fw-bold text-warning mt-1" id="statCompletionRate">0%</div>
+            <div class="small text-muted" id="statResponsesCount">0 réponses enregistrées</div>
+          </div>
+          <div class="stat-icon orange">
+            <i class="bi bi-pie-chart-fill"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Graphiques et Synthèse -->
+    <div class="row g-4 mb-4">
+      <!-- Graphique Répartition des réponses -->
+      <div class="col-lg-6">
+        <div class="card card-custom h-100 shadow-sm border-0">
+          <div class="card-header card-header-custom d-flex justify-content-between align-items-center">
+            <span class="text-primary fw-bold">
+              <i class="bi bi-pie-chart me-2"></i>État global d'avancement des enquêtes
+            </span>
+            <span class="badge bg-light text-muted border">Temps réel</span>
+          </div>
+          <div class="card-body d-flex flex-column align-items-center justify-content-center p-4">
+            <div style="max-height: 260px; width: 100%; position: relative;">
+              <canvas id="responsesChart"></canvas>
+            </div>
+            <div class="mt-3 small text-muted text-center">
+              Répartition des statuts pour l'ensemble des assignations d'enquêtes aux entreprises
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Graphique Nombre de questions par enquête -->
+      <div class="col-lg-6">
+        <div class="card card-custom h-100 shadow-sm border-0">
+          <div class="card-header card-header-custom d-flex justify-content-between align-items-center">
+            <span class="text-primary fw-bold">
+              <i class="bi bi-bar-chart me-2"></i>Volume de questions par enquête
+            </span>
+            <span class="badge bg-light text-muted border">Questions types</span>
+          </div>
+          <div class="card-body p-4">
+            <div style="max-height: 260px; width: 100%; position: relative;">
+              <canvas id="surveysBarChart"></canvas>
+            </div>
+            <div class="mt-3 small text-muted text-center">
+              Distribution de la complexité des questionnaires au catalogue
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tableaux récapitulatifs -->
+    <div class="row g-4">
+      <!-- Dernières Enquêtes -->
+      <div class="col-lg-7">
+        <div class="card card-custom shadow-sm border-0">
+          <div class="card-header card-header-custom d-flex justify-content-between align-items-center">
+            <span class="text-primary fw-bold">
+              <i class="bi bi-calendar4-week me-2"></i>Statut et échéances des enquêtes
+            </span>
+            <a href="surveys.html" class="btn btn-sm btn-outline-action">Tout voir</a>
+          </div>
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-custom table-hover mb-0">
+                <thead>
+                  <tr>
+                    <th>Enquête</th>
+                    <th>Échéance</th>
+                    <th>Statut</th>
+                    <th>Attributions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminSurveysTableBody">
+                  <!-- Alimenté en JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Derniers Utilisateurs & Accès rapides -->
+      <div class="col-lg-5">
+        <div class="card card-custom shadow-sm border-0 mb-4">
+          <div class="card-header card-header-custom d-flex justify-content-between align-items-center">
+            <span class="text-primary fw-bold">
+              <i class="bi bi-people me-2"></i>Comptes récents
+            </span>
+            <a href="users.html" class="btn btn-sm btn-outline-action">Gérer</a>
+          </div>
+          <div class="card-body p-0">
+            <div class="list-group list-group-flush" id="recentUsersList">
+              <!-- Alimenté en JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Raccourcis Administratifs -->
+        <div class="card card-custom shadow-sm border-0 p-3 bg-white">
+          <h6 class="fw-bold text-primary mb-3">
+            <i class="bi bi-lightning-charge me-1"></i> Actions rapides de gestion
+          </h6>
+          <div class="d-grid gap-2">
+            <a href="users.html" class="btn btn-light text-start border d-flex justify-content-between align-items-center">
+              <span><i class="bi bi-shield-check text-primary me-2"></i>Gérer les droits d'accès aux enquêtes</span>
+              <i class="bi bi-chevron-right text-muted small"></i>
+            </a>
+            <a href="add-user.html" class="btn btn-light text-start border d-flex justify-content-between align-items-center">
+              <span><i class="bi bi-person-plus text-success me-2"></i>Créer un nouveau compte répondant</span>
+              <i class="bi bi-chevron-right text-muted small"></i>
+            </a>
+            <a href="profile.html" class="btn btn-light text-start border d-flex justify-content-between align-items-center">
+              <span><i class="bi bi-gear text-secondary me-2"></i>Mon compte administrateur</span>
+              <i class="bi bi-chevron-right text-muted small"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Pied de page -->
+  <footer class="app-footer">
+    <div class="container text-center text-muted small">
+      Plateforme de collecte des enquêtes d'entreprise &bull; Espace Administrateur &bull; Développé selon le Cahier des Charges
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script>
+    // Contrôle d'accès administrateur
+    const user = Auth.requireAuth('admin');
+    if (user) {
+      Auth.renderNavbar('admin');
+      loadDashboardData();
+    }
+
+    function loadDashboardData() {
+      const companies = Storage.getEntreprises();
+      const users = Storage.getUtilisateurs();
+      const surveys = Storage.getEnquetes();
+      const accesList = Storage.getAccesEnquetes();
+      const responses = Storage.getReponses();
+
+      // KPIs
+      document.getElementById('statCompaniesCount').textContent = companies.length;
+      document.getElementById('statUsersCount').textContent = users.length;
+      const activeUsersCount = users.filter(u => Number(u.actif) === 1).length;
+      document.getElementById('statUsersActive').textContent = `${activeUsersCount} actifs`;
+
+      const today = new Date().toISOString().split('T')[0];
+      const activeSurveys = surveys.filter(s => s.statut === 'active' && s.date_limite >= today);
+      document.getElementById('statSurveysActive').textContent = activeSurveys.length;
+      document.getElementById('statSurveysTotal').textContent = `sur ${surveys.length} au catalogue`;
+
+      const submittedCount = responses.filter(r => r.statut === 'soumise').length;
+      const draftCount = responses.filter(r => r.statut === 'brouillon').length;
+      const totalAssignments = accesList.filter(a => Number(a.actif) === 1).length;
+      const rate = totalAssignments > 0 ? Math.round((submittedCount / totalAssignments) * 100) : 0;
+      document.getElementById('statCompletionRate').textContent = `${rate}%`;
+      document.getElementById('statResponsesCount').textContent = `${submittedCount} soumises, ${draftCount} brouillons`;
+
+      // Tableau des enquêtes
+      const tbody = document.getElementById('adminSurveysTableBody');
+      tbody.innerHTML = surveys.map(s => {
+        const isExp = s.date_limite < today;
+        const assignedCount = accesList.filter(a => Number(a.id_enquete) === Number(s.id_enquete) && Number(a.actif) === 1).length;
+        return `
+          <tr>
+            <td>
+              <strong>${s.titre}</strong>
+              <div class="small text-muted">${s.description.substring(0, 60)}...</div>
+            </td>
+            <td>
+              <span class="${isExp ? 'text-danger fw-semibold' : 'text-dark'}">${s.date_limite}</span>
+            </td>
+            <td>
+              <span class="badge ${isExp ? 'bg-danger-subtle text-danger border border-danger' : 'bg-success-subtle text-success border border-success'}">
+                ${isExp ? 'Expirée' : 'Active'}
+              </span>
+            </td>
+            <td>
+              <span class="badge bg-light text-dark border">${assignedCount} entreprise(s)</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // Liste utilisateurs récents
+      const recentUsersEl = document.getElementById('recentUsersList');
+      const recentUsers = [...users].reverse().slice(0, 5);
+      recentUsersEl.innerHTML = recentUsers.map(u => {
+        const company = u.id_entreprise ? Storage.getEntrepriseById(u.id_entreprise) : null;
+        return `
+          <div class="list-group-item d-flex justify-content-between align-items-center py-2 px-3">
+            <div>
+              <div class="fw-semibold text-dark">${u.nom.toUpperCase()} ${u.prenom}</div>
+              <small class="text-muted">${company ? company.raison_sociale : 'Admin Plateforme'}</small>
+            </div>
+            <div>
+              <span class="badge ${u.role === 'admin' ? 'bg-primary' : 'bg-secondary'} me-1">${u.role}</span>
+              <a href="user.html?id=${u.id_utilisateur}" class="btn btn-sm btn-outline-light text-dark border">
+                <i class="bi bi-chevron-right"></i>
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Graphique Doughnut (Chart.js)
+      const notStartedCount = Math.max(0, totalAssignments - submittedCount - draftCount);
+      const ctxDonut = document.getElementById('responsesChart').getContext('2d');
+      new Chart(ctxDonut, {
+        type: 'doughnut',
+        data: {
+          labels: ['Soumises', 'Brouillons en cours', 'Non commencées'],
+          datasets: [{
+            data: [submittedCount, draftCount, notStartedCount],
+            backgroundColor: ['#198754', '#F0A43A', '#CBD5E1'],
+            borderWidth: 2,
+            borderColor: '#FFFFFF'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom' }
+          }
+        }
+      });
+
+      // Graphique Barres (Questions par enquête)
+      const ctxBar = document.getElementById('surveysBarChart').getContext('2d');
+      const surveyLabels = surveys.map(s => s.titre.substring(0, 22) + '...');
+      const questionsCounts = surveys.map(s => Storage.getQuestionsByEnquete(s.id_enquete).length);
+      new Chart(ctxBar, {
+        type: 'bar',
+        data: {
+          labels: surveyLabels,
+          datasets: [{
+            label: 'Nombre de questions',
+            data: questionsCounts,
+            backgroundColor: '#2878C8',
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: { beginAtZero: true, ticks: { stepSize: 1 } }
+          },
+          plugins: {
+            legend: { display: false }
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>

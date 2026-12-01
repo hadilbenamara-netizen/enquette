@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion - Plateforme de Collecte des Enquêtes d'Entreprise</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Custom Style -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-light d-flex flex-column justify-content-between min-vh-100">
+
+  <!-- En-tête simplifié -->
+  <header class="navbar navbar-dark navbar-custom py-3">
+    <div class="container d-flex justify-content-between align-items-center">
+      <span class="navbar-brand d-flex align-items-center gap-2 mb-0">
+        <i class="bi bi-clipboard-data-fill text-warning fs-3"></i>
+        <span class="fw-bold">Collecte Enquêtes</span>
+      </span>
+      <span class="badge bg-light text-primary px-3 py-2 fw-semibold">
+        Version Pédagogique
+      </span>
+    </div>
+  </header>
+
+  <!-- Contenu Principal -->
+  <main class="container my-auto py-5">
+    <div class="row justify-content-center align-items-center g-4">
+      
+      <!-- Présentation / Objectif -->
+      <div class="col-lg-6 col-md-10">
+        <div class="pe-lg-4">
+          <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-primary bg-opacity-10 text-primary fw-semibold small mb-3">
+            <i class="bi bi-shield-check"></i> Espace Sécurisé Entreprises & Administration
+          </div>
+          <h1 class="display-6 fw-bold text-primary mb-3">
+            Plateforme centralisée de collecte des enquêtes
+          </h1>
+          <p class="lead text-muted mb-4">
+            Une interface unique permettant aux entreprises de renseigner leurs données en ligne, d'enregistrer des brouillons, de modifier leurs réponses avant échéance et de suivre l'avancement en temps réel.
+          </p>
+
+          <!-- Avantages du Cahier des charges -->
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <div class="d-flex align-items-start gap-2">
+                <i class="bi bi-check-circle-fill text-success fs-5"></i>
+                <span class="small text-secondary">Remplacement complet des formulaires papier</span>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="d-flex align-items-start gap-2">
+                <i class="bi bi-check-circle-fill text-success fs-5"></i>
+                <span class="small text-secondary">Enregistrement et modification avant échéance</span>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="d-flex align-items-start gap-2">
+                <i class="bi bi-check-circle-fill text-success fs-5"></i>
+                <span class="small text-secondary">Droits d'accès ciblés par entreprise</span>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="d-flex align-items-start gap-2">
+                <i class="bi bi-check-circle-fill text-success fs-5"></i>
+                <span class="small text-secondary">Tableau de bord statistique superviseur</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Carte de Connexion -->
+      <div class="col-lg-5 col-md-8">
+        <div class="card card-custom shadow-sm border-0 p-4 p-md-5">
+          <div class="text-center mb-4">
+            <div class="d-inline-flex p-3 rounded-circle bg-primary bg-opacity-10 text-primary mb-2">
+              <i class="bi bi-person-lock fs-2"></i>
+            </div>
+            <h2 class="h4 fw-bold text-primary mb-1">Authentification</h2>
+            <p class="text-muted small">Saisissez vos identifiants pour accéder à votre espace</p>
+          </div>
+
+          <!-- Alerte d'erreur -->
+          <div id="loginAlert" class="alert alert-danger d-none py-2 px-3 small" role="alert"></div>
+
+          <!-- Formulaire -->
+          <form id="loginForm" novalidate>
+            <div class="mb-3">
+              <label for="identifiant" class="form-label fw-semibold text-secondary small">
+                Identifiant ou Adresse e-mail <span class="text-danger">*</span>
+              </label>
+              <div class="input-group">
+                <span class="input-group-text bg-light text-muted border-end-0">
+                  <i class="bi bi-person"></i>
+                </span>
+                <input type="text" class="form-control border-start-0 ps-0" id="identifiant" placeholder="ex: admin ou sami.t" required autocomplete="username">
+              </div>
+              <div class="invalid-feedback">L'identifiant est obligatoire.</div>
+            </div>
+
+            <div class="mb-3">
+              <label for="password" class="form-label fw-semibold text-secondary small">
+                Mot de passe <span class="text-danger">*</span>
+              </label>
+              <div class="input-group">
+                <span class="input-group-text bg-light text-muted border-end-0">
+                  <i class="bi bi-key"></i>
+                </span>
+                <input type="password" class="form-control border-start-0 ps-0" id="password" placeholder="••••••••" required autocomplete="current-password">
+                <button class="btn btn-outline-secondary" type="button" id="togglePasswordBtn" title="Afficher/masquer">
+                  <i class="bi bi-eye"></i>
+                </button>
+              </div>
+              <div class="invalid-feedback">Le mot de passe est obligatoire.</div>
+            </div>
+
+            <div class="d-grid mt-4">
+              <button type="submit" class="btn btn-primary-action py-2">
+                <i class="bi bi-box-arrow-in-right me-1"></i> Se connecter
+              </button>
+            </div>
+          </form>
+
+          <!-- Accès Rapide Démo (Pédagogique) -->
+          <div class="mt-4 pt-3 border-top">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="small fw-bold text-muted text-uppercase">Connexion rapide démo</span>
+              <button class="btn btn-link btn-sm text-decoration-none p-0 small text-danger" id="btnResetData" title="Réinitialiser les données fictives">
+                <i class="bi bi-arrow-counterclockwise"></i> Réinitialiser BDD
+              </button>
+            </div>
+            <div class="d-grid gap-2">
+              <button type="button" class="btn btn-sm btn-outline-primary text-start d-flex justify-content-between align-items-center" onclick="fillAndSubmit('admin', 'admin123')">
+                <span><i class="bi bi-shield-lock me-2 text-primary"></i><strong>Admin :</strong> Marc Dupont</span>
+                <span class="badge bg-primary">Admin</span>
+              </button>
+              <button type="button" class="btn btn-sm btn-outline-secondary text-start d-flex justify-content-between align-items-center" onclick="fillAndSubmit('sami.t', 'pass123')">
+                <span><i class="bi bi-building me-2 text-info"></i><strong>Répondant :</strong> TechSolutions</span>
+                <span class="badge bg-secondary">Répondant</span>
+              </button>
+              <button type="button" class="btn btn-sm btn-outline-secondary text-start d-flex justify-content-between align-items-center" onclick="fillAndSubmit('leila.b', 'pass123')">
+                <span><i class="bi bi-building me-2 text-info"></i><strong>Répondant :</strong> AgroPlus</span>
+                <span class="badge bg-secondary">Répondant</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Pied de page -->
+  <footer class="app-footer">
+    <div class="container text-center text-muted small">
+      Plateforme de collecte des enquêtes d'entreprise &bull; Version d'apprentissage (HTML, CSS, JS, Bootstrap 5) &bull; Projet conforme au Cahier des Charges
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script>
+    // Vérifier si l'utilisateur est déjà connecté
+    const currentUser = Auth.getCurrentUser();
+    if (currentUser) {
+      // Redirection automatique si session active
+      if (currentUser.role === 'admin') {
+        window.location.href = 'admin.html';
+      } else {
+        window.location.href = 'surveys.html';
+      }
+    }
+
+    // Basculer visibilité du mot de passe
+    const toggleBtn = document.getElementById('togglePasswordBtn');
+    const passwordInput = document.getElementById('password');
+    if (toggleBtn && passwordInput) {
+      toggleBtn.addEventListener('click', () => {
+        const isPassword = passwordInput.getAttribute('type') === 'password';
+        passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+        toggleBtn.innerHTML = isPassword ? '<i class="bi bi-eye-slash"></i>' : '<i class="bi bi-eye"></i>';
+      });
+    }
+
+    // Formulaire de connexion
+    const loginForm = document.getElementById('loginForm');
+    const loginAlert = document.getElementById('loginAlert');
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      loginAlert.classList.add('d-none');
+
+      const id = document.getElementById('identifiant').value.trim();
+      const pwd = document.getElementById('password').value;
+
+      if (!id || !pwd) {
+        loginAlert.textContent = "Veuillez renseigner votre identifiant et votre mot de passe.";
+        loginAlert.classList.remove('d-none');
+        return;
+      }
+
+      const result = Auth.login(id, pwd);
+      if (result.success) {
+        window.location.href = result.redirect;
+      } else {
+        loginAlert.textContent = result.message;
+        loginAlert.classList.remove('d-none');
+      }
+    });
+
+    // Remplissage rapide et soumission
+    function fillAndSubmit(user, pass) {
+      document.getElementById('identifiant').value = user;
+      document.getElementById('password').value = pass;
+      loginForm.dispatchEvent(new Event('submit'));
+    }
+
+    // Réinitialisation des données de démo
+    document.getElementById('btnResetData').addEventListener('click', () => {
+      if (confirm("Réinitialiser toutes les données de démonstration de la base locale ?")) {
+        Storage.resetToDefault();
+        Swal.fire({
+          icon: 'success',
+          title: 'Données réinitialisées',
+          text: 'La base de démonstration a été restaurée à son état d\'origine.',
+          timer: 1500,
+          showConfirmButton: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

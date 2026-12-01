@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon Profil & Sécurité - Plateforme de Collecte</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Custom Style -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div id="navbar-placeholder"></div>
+
+  <!-- En-tête de page -->
+  <section class="page-header py-4 bg-white border-bottom">
+    <div class="container-fluid px-lg-4">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div>
+          <h1 class="h3 fw-bold text-primary mb-1">
+            <i class="bi bi-person-gear text-primary me-2"></i>Mon Profil & Sécurité
+          </h1>
+          <p class="text-muted mb-0">Consultez et modifiez vos informations de contact ou changez votre mot de passe.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenu Principal -->
+  <main class="container py-4 flex-grow-1" style="max-width: 960px;">
+    
+    <div class="row g-4">
+      
+      <!-- Colonne Gauche : Synthèse Compte & Entreprise -->
+      <div class="col-lg-4">
+        <div class="card card-custom shadow-sm border-0 p-4 text-center">
+          <div class="d-inline-flex p-3 rounded-circle bg-primary bg-opacity-10 text-primary mx-auto mb-3">
+            <i class="bi bi-person-circle fs-1"></i>
+          </div>
+          <h5 class="fw-bold text-primary mb-1" id="profileDisplayName">-</h5>
+          <div class="badge bg-light text-primary border mb-3" id="profileRoleBadge">-</div>
+          
+          <ul class="list-group list-group-flush text-start small">
+            <li class="list-group-item d-flex justify-content-between px-0">
+              <span class="text-muted">Identifiant :</span>
+              <strong id="profileUsername">-</strong>
+            </li>
+            <li class="list-group-item d-flex justify-content-between px-0">
+              <span class="text-muted">Entreprise :</span>
+              <strong id="profileCompany">-</strong>
+            </li>
+            <li class="list-group-item d-flex justify-content-between px-0">
+              <span class="text-muted">Statut :</span>
+              <span class="text-success fw-bold"><i class="bi bi-check-circle-fill me-1"></i>Actif</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Colonne Droite : Formulaires de modification & Mot de passe -->
+      <div class="col-lg-8">
+        
+        <!-- Formulaire Informations Personnelles -->
+        <div class="card card-custom shadow-sm border-0 p-4 mb-4">
+          <h5 class="fw-bold text-primary mb-3 pb-2 border-bottom">
+            <i class="bi bi-person-vcard me-2"></i>Informations Personnelles
+          </h5>
+
+          <form id="profileInfoForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="editNom" class="form-label small fw-semibold text-secondary">Nom de famille <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="editNom" required>
+              </div>
+
+              <div class="col-md-6">
+                <label for="editPrenom" class="form-label small fw-semibold text-secondary">Prénom <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="editPrenom" required>
+              </div>
+
+              <div class="col-md-12">
+                <label for="editEmail" class="form-label small fw-semibold text-secondary">Adresse E-mail <span class="text-danger">*</span></label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light text-muted"><i class="bi bi-envelope"></i></span>
+                  <input type="email" class="form-control" id="editEmail" required>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-top text-end">
+              <button type="submit" class="btn btn-primary-action px-4">
+                <i class="bi bi-check2-circle me-1"></i> Enregistrer les coordonnées
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Formulaire Changement de Mot de Passe -->
+        <div class="card card-custom shadow-sm border-0 p-4">
+          <h5 class="fw-bold text-primary mb-3 pb-2 border-bottom">
+            <i class="bi bi-shield-lock me-2"></i>Changement de Mot de Passe
+          </h5>
+
+          <form id="passwordForm">
+            <div class="mb-3">
+              <label for="oldPassword" class="form-label small fw-semibold text-secondary">Ancien mot de passe <span class="text-danger">*</span></label>
+              <input type="password" class="form-control" id="oldPassword" placeholder="••••••••" required autocomplete="current-password">
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="newPassword" class="form-label small fw-semibold text-secondary">Nouveau mot de passe <span class="text-danger">*</span></label>
+                <input type="password" class="form-control" id="newPassword" placeholder="••••••••" required autocomplete="new-password">
+                <div class="form-text">Minimum 4 caractères.</div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="confirmPassword" class="form-label small fw-semibold text-secondary">Confirmer le mot de passe <span class="text-danger">*</span></label>
+                <input type="password" class="form-control" id="confirmPassword" placeholder="••••••••" required autocomplete="new-password">
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-top text-end">
+              <button type="submit" class="btn btn-warning text-dark fw-semibold px-4">
+                <i class="bi bi-key-fill me-1"></i> Mettre à jour le mot de passe
+              </button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Pied de page -->
+  <footer class="app-footer">
+    <div class="container text-center text-muted small">
+      Plateforme de collecte des enquêtes d'entreprise &bull; Cahier des charges 2026
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script>
+    const user = Auth.requireAuth();
+    if (user) {
+      Auth.renderNavbar('profile');
+      populateProfile(user);
+    }
+
+    function populateProfile(currentUser) {
+      document.getElementById('profileDisplayName').textContent = `${currentUser.prenom} ${currentUser.nom}`;
+      document.getElementById('profileRoleBadge').textContent = currentUser.role === 'admin' ? 'Administrateur' : 'Répondant d\'entreprise';
+      document.getElementById('profileUsername').textContent = currentUser.identifiant;
+      document.getElementById('profileCompany').textContent = currentUser.entreprise_nom || 'N/A';
+
+      document.getElementById('editNom').value = currentUser.nom;
+      document.getElementById('editPrenom').value = currentUser.prenom;
+      document.getElementById('editEmail').value = currentUser.email;
+    }
+
+    // Gestion enregistrement profil
+    document.getElementById('profileInfoForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nom = document.getElementById('editNom').value.trim();
+      const prenom = document.getElementById('editPrenom').value.trim();
+      const email = document.getElementById('editEmail').value.trim();
+
+      if (!nom || !prenom || !email) {
+        Swal.fire('Erreur', 'Veuillez remplir tous les champs obligatoires.', 'error');
+        return;
+      }
+
+      Auth.updateProfile({ nom, prenom, email });
+      Swal.fire({
+        icon: 'success',
+        title: 'Profil mis à jour !',
+        text: 'Vos coordonnées ont été enregistrées avec succès.',
+        timer: 1600,
+        showConfirmButton: false
+      }).then(() => {
+        location.reload();
+      });
+    });
+
+    // Gestion changement mot de passe
+    document.getElementById('passwordForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const oldPass = document.getElementById('oldPassword').value;
+      const newPass = document.getElementById('newPassword').value;
+      const confirmPass = document.getElementById('confirmPassword').value;
+
+      if (newPass !== confirmPass) {
+        Swal.fire('Erreur', 'Le nouveau mot de passe et sa confirmation ne correspondent pas.', 'error');
+        return;
+      }
+
+      const res = Auth.changePassword(oldPass, newPass);
+      if (res.success) {
+        Swal.fire({
+          icon: 'success',
+          title: 'Mot de passe modifié !',
+          text: res.message,
+          timer: 1800,
+          showConfirmButton: false
+        });
+        document.getElementById('passwordForm').reset();
+      } else {
+        Swal.fire('Erreur', res.message, 'error');
+      }
+    });
+  </script>
+</body>
+</html>
